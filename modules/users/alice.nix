@@ -21,11 +21,11 @@
           nvf._.nerd-signs
           nix-helper
           nix-output-monitor
-          nnn
           fastfetch
           direnv
           direnv._.nushell
           starship._.powerline
+          yazi
         ]
         ++ lib.optionals user.graphical [
           mepad
@@ -75,7 +75,8 @@
               cmd = config.desktop.terminalExec (lib.getExe pkgs.wiremix);
             in
             "hyprctl dispatch ${lib.escapeShellArg "hl.dsp.exec_cmd(${lib.generators.toLua { } cmd})"}";
-          apps.fileExplorer = config.desktop.terminalExec (lib.getExe config.programs.nnn.package);
+          apps.fileExplorer = config.desktop.terminalExec (lib.getExe config.programs.yazi.package);
+          apps.editor = lib.getExe config.programs.nvf.settings.vim.build.finalPackage;
         };
 
         wayland.windowManager.hyprland.settings = {
