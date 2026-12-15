@@ -4,8 +4,10 @@
   narbix.nvf = {
     colorSchemePorts = [ "nvf" ];
 
-    homeManager = {
-      imports = [ inputs.nvf.homeManagerModules.default ];
+    homeManager = { pkgs, ... }: {
+      imports = [
+        inputs.nvf.homeModules.default
+      ];
 
       programs.nvf = {
         enable = true;
@@ -29,6 +31,20 @@
             shiftwidth = 2;
             softtabstop = 2;
             wrap = false;
+          };
+          telescope = {
+            enable = true;
+            extensions = [
+              {
+                name = "fzf";
+                packages = [ pkgs.vimPlugins.telescope-fzf-native-nvim ];
+                setup = {
+                  fzf = {
+                    fuzzy = true;
+                  };
+                };
+              }
+            ];
           };
           treesitter.enable = true;
           startPlugins = [

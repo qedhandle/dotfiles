@@ -13,7 +13,10 @@
   };
 
   narbix.tsukasa = {
-    includes = [ den.provides.hostname ];
+    includes = [
+      den.batteries.hostname
+      den.batteries.user-aspects
+    ];
 
     nixos = {
       system.stateVersion = "26.05";

@@ -18,6 +18,7 @@
           nushell
           git
           nvf
+          nvf._.remaps
           nvf._.nerd-signs
           nix-helper
           nix-output-monitor
