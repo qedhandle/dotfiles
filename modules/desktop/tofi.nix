@@ -10,7 +10,7 @@
     colorSchemePorts = [ "tofi" ];
 
     homeManager = { config, lib, ... }: {
-      desktop.launcher = "${config.programs.tofi.package}/bin/tofi-drun --drun-launch=true";
+      desktop.apps.launcher = "${config.programs.tofi.package}/bin/tofi-drun --drun-launch=true";
       programs.tofi = {
         enable = true;
         settings = {

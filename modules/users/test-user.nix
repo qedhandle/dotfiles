@@ -17,7 +17,8 @@
         [
           nushell
           git
-          nixvim
+          nvf
+          nvf._.remaps
           nix-helper
           nix-output-monitor
           nnn
